@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "packages": {
+    "node": "22",
+    "bun": "1.3.14"
+  },
+  "buildAptPackages": ["...", "git"],
+  "steps": {
+    "build": {
+      "commands": [
+        "...",
+        "cp -r public .next/standalone/public",
+        "mkdir -p .next/standalone/.next",
+        "cp -r .next/static .next/standalone/.next/static",
+        "rm -rf .git"
+      ],
+      "secrets": ["*"]
+    }
+  },
+  "deploy": {
+    "startCommand": "node .next/standalone/server.js",
+    "variables": {
+      "HOSTNAME": "0.0.0.0",
+      "PORT": "3000",
+      "NEXT_TELEMETRY_DISABLED": "1"
+    }
+  }
+}
